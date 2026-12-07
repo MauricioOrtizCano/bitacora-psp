@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio · Bitácora PSP</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="encabezado">
+  <div class="encabezado-contenido">
+    <p class="logo">Bitácora PSP</p>
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="ejercicios.html">Ejercicios</a></li>
+        <li><a href="tiempos.html">Tiempos</a></li>
+        <li><a href="defectos.html">Defectos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="contenido">
+  <h1 class="titulo-pagina">Panel de resumen</h1>
+  <p class="subtitulo-pagina">Indicadores de su proceso personal de software.</p>
+
+  <section id="estado-vacio" class="tarjeta estado-vacio" hidden>
+    <p>Todavía no hay datos registrados.</p>
+    <p>Empiece creando un ejercicio, o cargue los datos reales de los ejercicios del módulo para ver el panel en funcionamiento.</p>
+    <div class="acciones acciones-centro">
+      <a class="boton" href="ejercicios.html">Registrar un ejercicio</a>
+      <button type="button" id="cargar-historicos" class="boton boton-secundario">Cargar datos históricos</button>
+    </div>
+  </section>
+
+  <div id="panel">
+    <section class="indicadores" aria-label="Totales">
+      <div class="indicador"><p class="indicador-nombre">Tiempo planeado</p><p id="total-planeado" class="indicador-valor">—</p></div>
+      <div class="indicador"><p class="indicador-nombre">Tiempo real</p><p id="total-real" class="indicador-valor">—</p></div>
+      <div class="indicador"><p class="indicador-nombre">% de error</p><p id="total-error" class="indicador-valor">—</p></div>
+      <div class="indicador"><p class="indicador-nombre">Rendimiento</p><p id="total-rendimiento" class="indicador-valor">—</p></div>
+      <div class="indicador"><p class="indicador-nombre">Defectos</p><p id="total-defectos" class="indicador-valor">—</p></div>
+    </section>
+
+    <div class="graficos">
+      <section class="tarjeta" aria-labelledby="titulo-barras">
+        <h2 id="titulo-barras">Tiempo planeado vs. real por fase</h2>
+        <div class="contenedor-grafico">
+          <canvas id="grafico-fases" role="img" aria-label="Gráfico de barras del tiempo planeado y real por fase"></canvas>
+        </div>
+      </section>
+      <section class="tarjeta" aria-labelledby="titulo-torta">
+        <h2 id="titulo-torta">Defectos por tipo</h2>
+        <div class="contenedor-grafico">
+          <canvas id="grafico-defectos" role="img" aria-label="Gráfico de torta de defectos por tipo"></canvas>
+          <p id="sin-defectos" class="estado-vacio" hidden>No hay defectos registrados.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen por ejercicio</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Responsable</th>
+              <th class="numero">Planeado</th>
+              <th class="numero">Real</th>
+              <th class="numero">Desfase</th>
+              <th class="numero">% error</th>
+              <th>Clasificación</th>
+              <th class="numero">LOC</th>
+              <th class="numero">LOC/h</th>
+              <th class="numero">Defectos</th>
+              <th class="numero">Def./KLOC</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-resumen"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="lib/chart.umd.js"></script>
+<script src="js/almacen.js"></script>
+<script src="js/dominio.js"></script>
+<script src="js/calculos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/datos-historicos.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de tiempos · Bitácora PSP</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="encabezado">
+  <div class="encabezado-contenido">
+    <p class="logo">Bitácora PSP</p>
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="ejercicios.html">Ejercicios</a></li>
+        <li><a href="tiempos.html" aria-current="page">Tiempos</a></li>
+        <li><a href="defectos.html">Defectos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="contenido">
+  <h1 class="titulo-pagina">Registro de tiempos</h1>
+  <p class="subtitulo-pagina">Registre cada fase de un ejercicio: lo planeado, lo real y las interrupciones.</p>
+
+  <p id="aviso-sin-ejercicios" class="aviso" hidden>
+    Aún no hay ejercicios registrados. Primero cree uno en la página <a href="ejercicios.html">Ejercicios</a>.
+  </p>
+
+  <section class="tarjeta" aria-labelledby="titulo-formulario">
+    <h2 id="titulo-formulario">Nueva actividad</h2>
+    <form id="formulario-tiempo" class="formulario" novalidate>
+      <div class="campo">
+        <label for="ejercicioId">Ejercicio</label>
+        <select id="ejercicioId" aria-describedby="error-ejercicioId"></select>
+        <span id="error-ejercicioId" class="mensaje-error"></span>
+      </div>
+
+      <fieldset class="fases campo-ancho" id="fase" aria-describedby="error-fase">
+        <legend>Fase</legend>
+        <label class="opcion-fase"><input type="radio" name="fase" value="Análisis"> Análisis</label>
+        <label class="opcion-fase"><input type="radio" name="fase" value="Diseño"> Diseño</label>
+        <label class="opcion-fase"><input type="radio" name="fase" value="Implementación"> Implementación</label>
+        <span id="error-fase" class="mensaje-error"></span>
+      </fieldset>
+
+      <div class="campo campo-ancho">
+        <label for="descripcion">Descripción de la actividad</label>
+        <input type="text" id="descripcion" maxlength="200" aria-describedby="error-descripcion">
+        <span id="error-descripcion" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" aria-describedby="error-fecha">
+        <span id="error-fecha" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="horaInicio">Hora de inicio</label>
+        <input type="time" id="horaInicio" aria-describedby="error-horaInicio">
+        <span id="error-horaInicio" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="horaFin">Hora de fin</label>
+        <input type="time" id="horaFin" aria-describedby="error-horaFin">
+        <span id="error-horaFin" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="tiempoPlaneado">Tiempo planeado (min)</label>
+        <input type="number" id="tiempoPlaneado" min="0" step="1" aria-describedby="error-tiempoPlaneado">
+        <span id="error-tiempoPlaneado" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="tiempoInterrupcion">Interrupción (min)</label>
+        <input type="number" id="tiempoInterrupcion" min="0" step="1" value="0" aria-describedby="error-tiempoInterrupcion">
+        <span id="error-tiempoInterrupcion" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="descripcionInterrupcion">Descripción de la interrupción</label>
+        <input type="text" id="descripcionInterrupcion" maxlength="200" aria-describedby="error-descripcionInterrupcion">
+        <span id="error-descripcionInterrupcion" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="locPlaneadas">LOC planeadas</label>
+        <input type="number" id="locPlaneadas" min="0" step="1" disabled aria-describedby="ayuda-loc error-locPlaneadas">
+        <span id="error-locPlaneadas" class="mensaje-error"></span>
+      </div>
+
+      <div class="campo">
+        <label for="locReales">LOC reales</label>
+        <input type="number" id="locReales" min="0" step="1" disabled aria-describedby="ayuda-loc error-locReales">
+        <span id="error-locReales" class="mensaje-error"></span>
+      </div>
+
+      <p id="ayuda-loc" class="ayuda">Las LOC solo se registran en la fase de implementación.</p>
+
+      <div class="calculos-vivo" aria-live="polite">
+        <div><span class="calculo-nombre">Tiempo real</span><span id="vivo-real" class="calculo-valor">—</span></div>
+        <div><span class="calculo-nombre">Desfase</span><span id="vivo-desfase" class="calculo-valor">—</span></div>
+        <div><span class="calculo-nombre">% de error</span><span id="vivo-error" class="calculo-valor">—</span></div>
+        <div><span class="calculo-nombre">Clasificación</span><span id="vivo-clasificacion" class="calculo-valor">—</span></div>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="boton">Guardar actividad</button>
+        <button type="reset" class="boton boton-secundario">Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-actividades">
+    <h2 id="titulo-actividades">Actividades registradas</h2>
+    <div class="filtro">
+      <label for="filtro-ejercicio">Filtrar por ejercicio</label>
+      <select id="filtro-ejercicio"></select>
+    </div>
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Ejercicio</th>
+            <th>Fase</th>
+            <th>Fecha</th>
+            <th class="numero">Planeado</th>
+            <th class="numero">Real</th>
+            <th class="numero">Desfase</th>
+            <th class="numero">% error</th>
+            <th>Clasificación</th>
+            <th class="numero">LOC</th>
+            <th><span class="sr-solo">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-actividades"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="js/almacen.js"></script>
+<script src="js/dominio.js"></script>
+<script src="js/calculos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/tiempos.js"></script>
+</body>
+</html>
