@@ -1,5 +1,4 @@
 // Página de ejercicios (RF-01 y RF-02). Autor: David Acosta.
-// Integrado al portal por Cristian Ortiz: datos con Almacen y estilos comunes.
 
 // Referencias a los elementos HTML
 

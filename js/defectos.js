@@ -1,5 +1,4 @@
 // Página de defectos (RF-06 y RF-07). Autor: David Acosta.
-// Integrado al portal por Cristian Ortiz: datos con Almacen, fases y tipos de js/dominio.js.
 
 // Referencias a los elementos HTML
 
