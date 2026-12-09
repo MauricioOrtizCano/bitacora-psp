@@ -439,6 +439,52 @@ th.numero {
   background: var(--color-error);
 }
 
+/* Listas de ejercicios y defectos (adaptado de los estilos de David Acosta) */
+.lista-registros {
+  padding-left: 24px;
+}
+
+.lista-registros li,
+.grupo-defectos li {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: var(--color-fondo);
+}
+
+.lista-registros h3 {
+  margin: 0 0 8px;
+  color: var(--color-primario);
+}
+
+.lista-registros p,
+.grupo-defectos li p {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+.grupo-defectos {
+  margin-bottom: 20px;
+}
+
+.grupo-defectos h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-primario);
+}
+
+.grupo-defectos ul {
+  padding-left: 24px;
+  list-style-type: disc;
+}
+
+.grupo-defectos li strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-primario);
+}
+
 /* Diseño adaptativo (RNF-01) */
 @media (max-width: 900px) {
   .formulario {

@@ -22,11 +22,59 @@
 </header>
 
 <main class="contenido">
-  <h1 class="titulo-pagina">Registro de defectos</h1>
-  <p class="subtitulo-pagina">Registre los defectos encontrados en cada ejercicio.</p>
+  <h1 class="titulo-pagina">Gestión de defectos</h1>
+  <p class="subtitulo-pagina">Registre y consulte los defectos encontrados durante el desarrollo de los ejercicios.</p>
 
-  <!-- Página a cargo de David Acosta: formulario RF-06 y lista con viñetas RF-07.
-       Usar las mismas clases de tiempos.html (tarjeta, formulario, campo, mensaje-error, boton, tabla). -->
+  <section class="tarjeta" aria-labelledby="titulo-formulario">
+    <h2 id="titulo-formulario">Registrar defecto</h2>
+    <form id="formDefecto" class="formulario" novalidate>
+      <div class="campo">
+        <label for="ejercicioId">Ejercicio asociado</label>
+        <select id="ejercicioId" required></select>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" required>
+      </div>
+
+      <div class="campo">
+        <label for="tipoDefecto">Tipo de defecto</label>
+        <select id="tipoDefecto" required></select>
+      </div>
+
+      <div class="campo">
+        <label for="faseIntroducida">Fase de introducción</label>
+        <select id="faseIntroducida" required></select>
+      </div>
+
+      <div class="campo">
+        <label for="faseEliminada">Fase de eliminación</label>
+        <select id="faseEliminada" required></select>
+      </div>
+
+      <div class="campo">
+        <label for="tiempoCorreccion">Tiempo de corrección (min)</label>
+        <input type="number" id="tiempoCorreccion" min="1" step="1" placeholder="Ej. 15" required>
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="descripcionDefecto">Descripción del defecto</label>
+        <textarea id="descripcionDefecto" rows="3" maxlength="300" placeholder="Describa el defecto encontrado" required></textarea>
+      </div>
+
+      <div class="acciones campo-ancho">
+        <button type="submit" id="btnGuardar" class="boton">Registrar defecto</button>
+        <button type="reset" id="btnCancelar" class="boton boton-secundario">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Defectos registrados</h2>
+    <div id="listaDefectos"></div>
+    <p id="sinDefectos" class="estado-vacio">No hay defectos registrados.</p>
+  </section>
 </main>
 
 <script src="js/almacen.js"></script>

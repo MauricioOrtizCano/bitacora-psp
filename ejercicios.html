@@ -23,10 +23,43 @@
 
 <main class="contenido">
   <h1 class="titulo-pagina">Gestión de ejercicios</h1>
-  <p class="subtitulo-pagina">Registre los ejercicios o proyectos que va a medir.</p>
+  <p class="subtitulo-pagina">Registre y administre los ejercicios de programación desarrollados con la metodología PSP.</p>
 
-  <!-- Página a cargo de David Acosta: formulario RF-01 y lista numerada RF-02.
-       Usar las mismas clases de tiempos.html (tarjeta, formulario, campo, mensaje-error, boton, tabla). -->
+  <section class="tarjeta" aria-labelledby="titulo-formulario">
+    <h2 id="titulo-formulario">Registrar ejercicio</h2>
+    <form id="formEjercicio" class="formulario" novalidate>
+      <div class="campo">
+        <label for="idEjercicio">Identificador</label>
+        <input type="text" id="idEjercicio" maxlength="20" placeholder="Ej. EX-001" required>
+      </div>
+
+      <div class="campo">
+        <label for="nombre">Nombre del ejercicio</label>
+        <input type="text" id="nombre" maxlength="100" placeholder="Nombre del ejercicio" required>
+      </div>
+
+      <div class="campo">
+        <label for="responsable">Responsable</label>
+        <input type="text" id="responsable" maxlength="100" placeholder="Nombre del responsable" required>
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" rows="3" maxlength="300" placeholder="Describa el ejercicio" required></textarea>
+      </div>
+
+      <div class="acciones campo-ancho">
+        <button type="submit" id="btnGuardar" class="boton">Registrar ejercicio</button>
+        <button type="reset" id="btnCancelar" class="boton boton-secundario">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Ejercicios registrados</h2>
+    <ol id="listaEjercicios" class="lista-registros"></ol>
+    <p id="sinEjercicios" class="estado-vacio">No hay ejercicios registrados.</p>
+  </section>
 </main>
 
 <script src="js/almacen.js"></script>
